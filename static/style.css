@@ -1,0 +1,249 @@
+:root {
+  /* Core color palette */
+  --bg: #faf7ff;
+  --card: #f6f0ff;
+  --accent: #b59edc;
+  --accent-2: #c9b8e6;
+  --muted: #5c4b6b;
+  --beige: #f0e6d6;
+  --btn-text: #2a2a2a;
+
+  /* New darker purple tone for titles */
+  --dark-purple: #45275a;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--muted);
+}
+
+/* NAVBAR */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 28px;
+  background: linear-gradient(90deg, var(--card), var(--beige));
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+}
+
+.brand {
+  font-weight: 700;
+  color: var(--dark-purple);
+  font-size: 20px;
+}
+
+.navlinks a {
+  margin-left: 14px;
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.navlinks a:hover {
+  color: var(--dark-purple);
+}
+
+/* MAIN CONTAINER */
+.container {
+  padding: 28px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* HEADINGS */
+h1, h2, h3 {
+  color: var(--dark-purple);
+  font-family: "Poppins", sans-serif;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+}
+
+h1 {
+  font-size: 2.1em;
+  border-bottom: 3px solid var(--accent);
+  display: inline-block;
+  padding-bottom: 6px;
+}
+
+h2 {
+  font-size: 1.6em;
+  margin-top: 20px;
+}
+
+h3 {
+  font-size: 1.3em;
+  margin-top: 15px;
+  color: var(--accent);
+}
+
+/* FORMS */
+.form label {
+  display: block;
+  margin-top: 10px;
+  font-weight: 500;
+  color: var(--dark-purple);
+}
+
+.form input,
+.form textarea,
+.filter-form input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 6px;
+  border: 1px solid #e6dff0;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 15px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* BUTTONS */
+.btn {
+  display: inline-block;
+  background: var(--accent);
+  color: white;
+  padding: 9px 14px;
+  border-radius: 8px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn:hover {
+  background: var(--dark-purple);
+}
+
+.btn.small {
+  padding: 6px 8px;
+  font-size: 13px;
+}
+
+.btn.outline {
+  background: transparent;
+  color: var(--dark-purple);
+  border: 1.5px solid var(--dark-purple);
+}
+
+.btn.outline:hover {
+  background: var(--dark-purple);
+  color: white;
+}
+
+/* FLASH MESSAGES */
+.flashwrap {
+  margin-bottom: 12px;
+}
+
+.flash {
+  padding: 10px 12px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.flash.success {
+  background: #eadeff;
+  color: var(--dark-purple);
+}
+
+.flash.info {
+  background: #fff6e6;
+  color: var(--muted);
+}
+
+.flash.warning {
+  background: #fff7e6;
+  color: #6b4a2f;
+}
+
+.flash.danger {
+  background: #ffe8f0;
+  color: #8a3b3b;
+}
+
+/* LISTS */
+.ideas-list {
+  list-style: none;
+  padding: 0;
+}
+
+.ideas-list li {
+  background: white;
+  border-radius: 10px;
+  margin: 12px 0;
+  padding: 14px 16px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  border-left: 5px solid var(--accent);
+}
+
+.idea-title {
+  font-weight: 700;
+  color: var(--dark-purple);
+  font-size: 1.1em;
+}
+
+.idea-meta {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+.meta {
+  color: #8573a5;
+  font-size: 13px;
+  margin-left: 6px;
+}
+
+/* FILTER BAR */
+.filter-form {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+/* HOME PAGE ACTIONS */
+.home-actions {
+  margin-top: 25px;
+}
+
+.home-actions .btn {
+  margin-right: 10px;
+}
+.skills-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+  margin-bottom: 14px;
+}
+
+.skills-box label {
+  background: var(--card);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-weight: 500;
+  color: var(--dark-purple);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.skills-box input {
+  margin-right: 5px;
+}
+
+.skills-box label:hover {
+  background: var(--accent-2);
+  color: white;
+}

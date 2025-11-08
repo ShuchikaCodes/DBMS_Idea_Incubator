@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ idea[1] }}</h2>
+<p><strong>Domain:</strong> {{ idea[2] }}</p>
+<p><strong>Description:</strong> {{ idea[3] }}</p>
+<p><strong>Skills:</strong> {{ idea[4] }}</p>
+<p><strong>Team Size:</strong> {{ idea[5] }}</p>
+<p><strong>Status:</strong> {{ idea[6] }}</p>
+<p><strong>Owner:</strong> {{ idea[7] }}</p>
+<h3>Collaborators</h3>
+{% if collabs %}
+<ul>{% for c in collabs %}<li>{{ c[1] }} — {{ c[2] }}</li>{% endfor %}</ul>
+{% else %}<p>No applicants yet.</p>{% endif %}
+{% endblock %}

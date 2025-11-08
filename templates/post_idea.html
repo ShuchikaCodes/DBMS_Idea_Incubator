@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Post a New Idea</h2>
+<form method="POST" class="form">
+
+  <label>Title:</label>
+  <input type="text" name="title" required>
+
+  <label>Domain:</label>
+  <input type="text" name="domain" required>
+
+  <label>Description:</label>
+  <textarea name="description" required></textarea>
+
+  <label>Required Skills:</label>
+  <div class="skills-box">
+    <label><input type="checkbox" name="required_skills" value="Python"> Python</label>
+    <label><input type="checkbox" name="required_skills" value="Java"> Java</label>
+    <label><input type="checkbox" name="required_skills" value="C"> C</label>
+    <label><input type="checkbox" name="required_skills" value="Frontend"> Frontend</label>
+  </div>
+
+  <label>Team Size:</label>
+  <input type="number" name="team_size" min="1" max="10" value="3">
+
+  <button type="submit" class="btn">Post Idea</button>
+</form>
+{% endblock %}

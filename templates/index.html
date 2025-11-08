@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Welcome to Idea Incubator</h1>
+  <p>Share ideas, find collaborators, and protect your idea until matched.</p>
+  <div class="home-actions">
+    {% if not session.get('user_id') %}
+      <a class="btn" href="{{ url_for('login') }}">Login</a>
+      <a class="btn outline" href="{{ url_for('register') }}">Register</a>
+    {% else %}
+      <a class="btn" href="{{ url_for('dashboard') }}">Go to Dashboard</a>
+      <a class="btn outline" href="{{ url_for('browse') }}">Browse Ideas</a>
+    {% endif %}
+  </div>
+{% endblock %}

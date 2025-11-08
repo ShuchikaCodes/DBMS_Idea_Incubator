@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Apply for Idea</title>
+</head>
+<body>
+<h1>Apply to Collaborate</h1>
+<form method="POST">
+    <label>Your User ID:</label><br>
+    <input type="number" name="user_id" required><br><br>
+
+    <label>Message to Creator:</label><br>
+    <textarea name="message"></textarea><br><br>
+
+    <button type="submit">Send Request</button>
+</form>
+<a href="{{ url_for('index') }}">Back to Home</a>
+</body>
+</html>

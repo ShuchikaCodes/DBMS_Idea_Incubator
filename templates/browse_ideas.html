@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Browse Ideas</h2>
+<form method="get" class="filter-form">
+  <input name="domain" placeholder="Filter by domain" value="{{ domain }}">
+  <input name="skill" placeholder="Filter by skill" value="{{ skill }}">
+  <button class="btn">Filter</button>
+</form>
+{% if ideas %}
+<ul class="ideas-list">
+  {% for i in ideas %}
+  <li>
+    <div class="idea-title">{{ i[1] }} <span class="meta">({{ i[2] }}) by {{ i[7] }}</span></div>
+    <div class="idea-meta">Skills: {{ i[3] or '—' }} | Team size: {{ i[4] }}</div>
+    <form method="post" action="{{ url_for('request_collab', idea_id=i[0]) }}" style="display:inline">
+      <input type="text" name="message" placeholder="Short message (optional)">
+      <button class="btn small">Request</button>
+    </form>
+    <a class="btn outline small" href="{{ url_for('idea_detail', idea_id=i[0]) }}">Details</a>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p>No ideas match your filters.</p>
+{% endif %}
+{% endblock %}

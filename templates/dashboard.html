@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Dashboard — {{ user_name }}</h2>
+
+<section>
+<h3>Your Ideas</h3>
+<a class="btn" href="{{ url_for('post_idea') }}">Post New Idea</a>
+{% if my_ideas %}
+<ul>
+{% for it in my_ideas %}
+<li>
+<strong>{{ it[1] }}</strong> — {{ it[2] }} — Status: {{ it[3] }} — Team Size: {{ it[4] }}
+<form method="post" action="{{ url_for('delete_idea', idea_id=it[0]) }}" style="display:inline;">
+<button class="btn outline small" onclick="return confirm('Are you sure?');">Delete</button>
+</form>
+</li>
+{% endfor %}
+</ul>
+{% else %}
+<p>You have no ideas yet.</p>
+{% endif %}
+</section>
+
+<section>
+<h3>Requests You Sent</h3>
+{% if sent_requests %}
+<ul>{% for r in sent_requests %}<li>{{ r[1] }} — {{ r[2] }} <br>{{ r[3] }}</li>{% endfor %}</ul>
+{% else %}<p>No sent requests.</p>{% endif %}
+</section>
+
+<section>
+<h3>Requests Received</h3>
+{% if received_requests %}
+<ul>
+{% for r in received_requests %}
+<li><b>{{ r[2] }}</b> for "<em>{{ r[4] }}</em>" — {{ r[5] }}<br>{{ r[6] }}<br>
+{% if r[5]=='Pending' %}
+<form method="post" action="{{ url_for('handle_request', request_id=r[0], action='accept') }}" style="display:inline;"><button class="btn small">Accept</button></form>
+<form method="post" action="{{ url_for('handle_request', request_id=r[0], action='reject') }}" style="display:inline;"><button class="btn outline small">Reject</button></form>
+{% endif %}
+</li>
+{% endfor %}
+</ul>
+{% else %}<p>No incoming requests.</p>{% endif %}
+</section>
+{% endblock %}
