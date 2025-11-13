@@ -1,4 +1,5 @@
 **Idea Incubator & Collaboration Tracker**
+
 A database-driven web application that allows users to share project ideas, find collaborators with matching skills, and safely manage team formation, all while keeping their ideas private until matched.
 
 **Features**
