@@ -3,6 +3,7 @@
 A database-driven web application that allows users to share project ideas, find collaborators with matching skills, and safely manage team formation, all while keeping their ideas private until matched.
 
 **Features**
+
 **User Authentication**
 - Register and log in securely
 - Profiles store bio and domain of interest
@@ -19,11 +20,14 @@ A database-driven web application that allows users to share project ideas, find
 - Track collaboration requests sent and received
 
 **Setup Instructions**
+
 1. Install Requirements
+   
    *pip install flask mysql-connector-python*
 
-2. Database setup (MySQL)
+3. Database setup (MySQL)
 
-3. Run the application
+4. Run the application
+   
    *python app.py*
 
